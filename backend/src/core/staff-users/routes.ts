@@ -21,7 +21,7 @@ accountRouter.get('/staff/lookup', wrapHandler(async (req: Request, res: Respons
 
 accountRouter.get('/staff/:id', wrapHandler(async (req: Request, res: Response) => {
     const { staffUserRepository } = res.app.repositories;
-    const { id } = req.params;
+    const { id } = req.params as Record<string, string>;
     const record = await staffUserRepository.findOne(req.jurisdiction.id, id);
     res.status(200).send({ data: record });
 }))
@@ -34,7 +34,7 @@ accountRouter.get('/staff/departments/', wrapHandler(async (req: Request, res: R
 
 accountRouter.post('/staff/departments/assign/:id', wrapHandler(async (req: Request, res: Response) => {
     const { staffUserService } = res.app.services;
-    const { id } = req.params;
+    const { id } = req.params as Record<string, string>;
     const { departmentId, isLead } = req.body;
     const record = await staffUserService.assignDepartment(req.jurisdiction.id, id, departmentId, isLead);
     res.status(200).send({ data: record });
@@ -42,7 +42,7 @@ accountRouter.post('/staff/departments/assign/:id', wrapHandler(async (req: Requ
 
 accountRouter.post('/staff/departments/remove/:id', wrapHandler(async (req: Request, res: Response) => {
     const { staffUserService } = res.app.services;
-    const { id } = req.params;
+    const { id } = req.params as Record<string, string>;
     const { departmentId } = req.body;
     const record = await staffUserService.removeDepartment(req.jurisdiction.id, id, departmentId);
     if (!record) {

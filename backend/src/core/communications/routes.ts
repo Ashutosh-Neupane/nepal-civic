@@ -125,7 +125,7 @@ communicationsRouter.get('/status/email/:email',
         // We enforce jurisdiction access for security, but actually
         // our email delivery status is global, not by jurisdiction
         // So the jurisdiction is not used in the data query.
-        const base64Email = req.params.email;
+        const base64Email = String(req.params.email);
         const record = await emailStatusRepository.isAllowed(base64Email);
         res.status(200).send({ data: record });
     }))
@@ -138,7 +138,7 @@ communicationsRouter.get('/status/phone/:phone',
         // We enforce jurisdiction access for security, but actually
         // our email delivery status is global, not by jurisdiction
         // So the jurisdiction is not used in the data query.
-        const base64Phone = req.params.phone;
+        const base64Phone = String(req.params.phone);
         const record = await smsStatusRepository.isAllowed(base64Phone);
         res.status(200).send({ data: record });
     }))
@@ -167,7 +167,7 @@ communicationsRouter.get('/templates/:id',
   enforceJurisdictionAccess,
   wrapHandler(async (req: Request, res: Response) => {
     const { templateService } = res.app.services;
-    const record = await templateService.findOne(req.jurisdiction.id, req.params.id);
+    const record = await templateService.findOne(req.jurisdiction.id, String(req.params.id));
     res.status(200).send({ data: record });
 }))
 
@@ -185,7 +185,7 @@ communicationsRouter.put('/templates/:id',
   enforceJurisdictionAccess,
   wrapHandler(async (req: Request, res: Response) => {
     const { templateService } = res.app.services;
-    const { id } = req.params;
+    const { id } = req.params as Record<string, string>;
     const record = await templateService.update(req.jurisdiction.id, id, req.body);
     res.status(200).send({ data: record });
 }))
@@ -195,7 +195,7 @@ communicationsRouter.post('/templates/delete/:id',
   enforceJurisdictionAccess,
   wrapHandler(async (req: Request, res: Response) => {
     const { templateService } = res.app.services;
-    const { id } = req.params;
+    const { id } = req.params as Record<string, string>;
     const record = await templateService.delete(req.jurisdiction.id, id);
     res.status(200).send({ data: record });
   }))

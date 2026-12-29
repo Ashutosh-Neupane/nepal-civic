@@ -1,5 +1,5 @@
 import faker from 'faker';
-import type { Sequelize } from 'sequelize/types';
+import type { Sequelize } from 'sequelize';
 import { TEMPLATE_NAMES, TEMPLATE_TYPES } from '../core/communications';
 import { REQUEST_STATUS_KEYS } from '../core/service-requests';
 import { STAFF_USER_PERMISSIONS } from '../core/staff-users';
@@ -242,30 +242,30 @@ export async function writeTestDataToDatabase(databaseEngine: Sequelize, testDat
   } = databaseEngine.models;
 
   for (const jurisdictionData of testData.jurisdictions) {
-    await Jurisdiction.create(jurisdictionData);
+    await Jurisdiction.create({ ...jurisdictionData });
   }
 
   for (const departmentData of testData.departments) {
-    await Department.create(departmentData);
+    await Department.create({ ...departmentData });
   }
 
   for (const staffUserData of testData.staffUsers) {
-    await StaffUser.create(staffUserData) as unknown as StaffUserModel;
+    await StaffUser.create({ ...staffUserData }) as unknown as StaffUserModel;
   }
 
   for (const staffUserDepartmentData of testData.staffUserDepartments) {
-    await StaffUserDepartment.create(staffUserDepartmentData) as unknown as StaffUserDepartmentModel;
+    await StaffUserDepartment.create({ ...staffUserDepartmentData }) as unknown as StaffUserDepartmentModel;
   }
 
   for (const serviceData of testData.services) {
-    await Service.create(serviceData);
+    await Service.create({ ...serviceData });
   }
 
   for (const serviceRequestData of testData.serviceRequests) {
 
-    const record = await ServiceRequest.create(serviceRequestData) as ServiceRequestInstance;
+    const record = await ServiceRequest.create({ ...serviceRequestData }) as ServiceRequestInstance;
     for (const comment of serviceRequestData.comments) {
-      await ServiceRequestComment.create(Object.assign({}, comment, { serviceRequestId: record.id }))
+      await ServiceRequestComment.create({ ...comment, serviceRequestId: record.id })
     }
     await InboundMap.create({
       id: record.id.replaceAll('-', ''),
@@ -275,19 +275,19 @@ export async function writeTestDataToDatabase(databaseEngine: Sequelize, testDat
   }
 
   for (const communicationData of testData.communications) {
-    await Communication.create(communicationData);
+    await Communication.create({ ...communicationData });
   }
 
   for (const inboundMapData of testData.inboundMaps) {
-    await InboundMap.create(inboundMapData);
+    await InboundMap.create({ ...inboundMapData });
   }
 
   for (const channelStatusData of testData.channelStatuses) {
-    await ChannelStatus.create(channelStatusData);
+    await ChannelStatus.create({ ...channelStatusData });
   }
 
   for (const templateData of testData.templates) {
-    await Template.create(templateData);
+    await Template.create({ ...templateData });
   }
 
 }

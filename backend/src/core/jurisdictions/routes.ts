@@ -6,7 +6,7 @@ export const jurisdictionRouter = Router();
 
 jurisdictionRouter.get('/:id', wrapHandler(async (req: Request, res: Response) => {
     const { jurisdictionRepository } = res.app.repositories;
-    const record = await jurisdictionRepository.findOne(req.params.id);
+    const record = await jurisdictionRepository.findOne(String(req.params.id));
     res.status(200).send({ data: record });
 }))
 
@@ -19,7 +19,7 @@ jurisdictionRouter.post('/', wrapHandler(async (req: Request, res: Response) => 
 
 jurisdictionRouter.put('/:id', wrapHandler(async (req: Request, res: Response) => {
     const { jurisdictionRepository } = res.app.repositories;
-    const { id } = req.params;
+    const { id } = req.params as Record<string, string>;
     const record = await jurisdictionRepository.update(id, req.body);
     res.status(200).send({ data: record });
 }))

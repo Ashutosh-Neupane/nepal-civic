@@ -7,7 +7,7 @@
     "module": "commonjs",
     "rootDir": "./src/",
     "outDir": "lib",
-    "moduleResolution": "node",
+    "moduleResolution": "bundler",
     "esModuleInterop": true,
     "forceConsistentCasingInFileNames": true,
     "strict": true,
@@ -15,6 +15,7 @@
     "resolveJsonModule": true,
     "experimentalDecorators": true,
     "declaration": true,
+    "types": ["node", "mocha"],
     "typeRoots": [
       "./src/types",
       "./node_modules/@types"

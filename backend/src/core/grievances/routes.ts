@@ -228,7 +228,7 @@ grievanceRouter.get('/stats', requireStaff(), wrapHandler(async (req: Request, r
 grievanceRouter.get('/reference/:reference', wrapHandler(async (req: Request, res: Response) => {
     const { grievanceRepository } = res.app.repositories;
     const auth = req.auth as AuthContext;
-    const record = await grievanceRepository.findOneByReference(req.params.reference);
+    const record = await grievanceRepository.findOneByReference(String(req.params.reference));
     if (!record) { throw new HttpError(404, 'Grievance not found.'); }
     assertCanView(auth, record);
     res.status(200).send({ data: serializeGrievance(record, auth, await loadDisplayNames(req, [record])) });
@@ -237,7 +237,7 @@ grievanceRouter.get('/reference/:reference', wrapHandler(async (req: Request, re
 grievanceRouter.get('/:id', wrapHandler(async (req: Request, res: Response) => {
     const { grievanceRepository } = res.app.repositories;
     const auth = req.auth as AuthContext;
-    const record = await grievanceRepository.findOne(req.params.id);
+    const record = await grievanceRepository.findOne(String(req.params.id));
     if (!record) { throw new HttpError(404, 'Grievance not found.'); }
     assertCanView(auth, record);
     res.status(200).send({ data: serializeGrievance(record, auth, await loadDisplayNames(req, [record])) });
@@ -246,7 +246,7 @@ grievanceRouter.get('/:id', wrapHandler(async (req: Request, res: Response) => {
 grievanceRouter.get('/:id/assignable-staff', requireStaff(), wrapHandler(async (req: Request, res: Response) => {
     const { grievanceRepository, staffUserRepository } = res.app.repositories;
     const auth = staffAuth(req);
-    const record = await grievanceRepository.findOne(req.params.id);
+    const record = await grievanceRepository.findOne(String(req.params.id));
     if (!record || !scopeCoversGrievance(auth.scope, record)) { throw new HttpError(404, 'Grievance not found.'); }
     const candidates = await staffUserRepository.findAllWhere({
       isActive: true,
@@ -279,39 +279,43 @@ grievanceRouter.post('/:id/status', requireStaff(), wrapHandler(async (req: Requ
     const { grievanceService } = res.app.services;
     const { status, note, resolutionImages } = req.body;
     if (!REQUEST_STATUS_KEYS.includes(status)) { throw new HttpError(400, 'Unknown status.'); }
-    const record = await grievanceService.changeStatus(staffAuth(req), req.params.id, status, note, resolutionImages);
+    const record = await grievanceService.changeStatus(
+      staffAuth(req), String(req.params.id), status, note, resolutionImages
+    );
     res.status(200).send({ data: serializeGrievance(record, req.auth as AuthContext, await loadDisplayNames(req, [record])) });
 }))
 
 grievanceRouter.post('/:id/assign', requireStaff(), wrapHandler(async (req: Request, res: Response) => {
     const { grievanceService } = res.app.services;
     const { staffUserId, departmentId } = req.body;
-    const record = await grievanceService.assign(staffAuth(req), req.params.id, staffUserId || null, departmentId || null);
+    const record = await grievanceService.assign(
+      staffAuth(req), String(req.params.id), staffUserId || null, departmentId || null
+    );
     res.status(200).send({ data: serializeGrievance(record, req.auth as AuthContext, await loadDisplayNames(req, [record])) });
 }))
 
 grievanceRouter.post('/:id/escalate', requireStaff(), wrapHandler(async (req: Request, res: Response) => {
     const { grievanceService } = res.app.services;
-    const record = await grievanceService.escalate(staffAuth(req), req.params.id, req.body.note);
+    const record = await grievanceService.escalate(staffAuth(req), String(req.params.id), req.body.note);
     res.status(200).send({ data: serializeGrievance(record, req.auth as AuthContext, await loadDisplayNames(req, [record])) });
 }))
 
 grievanceRouter.post('/:id/confirm', requireCitizen, wrapHandler(async (req: Request, res: Response) => {
     const { grievanceService } = res.app.services;
-    const record = await grievanceService.confirm(citizenAuth(req), req.params.id, req.body.note);
+    const record = await grievanceService.confirm(citizenAuth(req), String(req.params.id), req.body.note);
     res.status(200).send({ data: serializeGrievance(record, req.auth as AuthContext, await loadDisplayNames(req, [record])) });
 }))
 
 grievanceRouter.post('/:id/reopen', requireCitizen, wrapHandler(async (req: Request, res: Response) => {
     const { grievanceService } = res.app.services;
-    const record = await grievanceService.reopen(citizenAuth(req), req.params.id, req.body.note);
+    const record = await grievanceService.reopen(citizenAuth(req), String(req.params.id), req.body.note);
     res.status(200).send({ data: serializeGrievance(record, req.auth as AuthContext, await loadDisplayNames(req, [record])) });
 }))
 
 grievanceRouter.post('/:id/feedback', requireCitizen, wrapHandler(async (req: Request, res: Response) => {
     const { grievanceService } = res.app.services;
     const record = await grievanceService.feedback(
-      citizenAuth(req), req.params.id, Number(req.body.rating), req.body.feedback
+      citizenAuth(req), String(req.params.id), Number(req.body.rating), req.body.feedback
     );
     res.status(200).send({ data: serializeGrievance(record, req.auth as AuthContext, await loadDisplayNames(req, [record])) });
 }))
@@ -320,7 +324,7 @@ grievanceRouter.post('/:id/comments', wrapHandler(async (req: Request, res: Resp
     const { grievanceService } = res.app.services;
     const { comment, isPublic, images } = req.body;
     const record = await grievanceService.addComment(
-      req.auth as AuthContext, req.params.id, comment, isPublic !== false, images
+      req.auth as AuthContext, String(req.params.id), comment, isPublic !== false, images
     );
     res.status(200).send({ data: serializeGrievance(record, req.auth as AuthContext, await loadDisplayNames(req, [record])) });
 }))

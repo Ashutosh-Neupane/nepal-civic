@@ -1,5 +1,5 @@
 import { inject, injectable } from 'inversify';
-import { Where } from 'sequelize/types/lib/utils';
+import type { WhereOptions } from 'sequelize';
 import { appIds } from '../../registry/service-identifiers';
 import { AppConfig, DepartmentAttributes, DepartmentInstance, IDepartmentRepository, Models, QueryParamsAll } from '../../types';
 
@@ -54,7 +54,7 @@ export class DepartmentRepository implements IDepartmentRepository {
     async findAll(jurisdictionId: string, queryParams?: QueryParamsAll): Promise<[DepartmentAttributes[], number]> {
         const { Department } = this.models;
         const records = await Department.findAll({
-            where: Object.assign({}, queryParams?.whereParams, { jurisdictionId }) as unknown as Where,
+            where: Object.assign({}, queryParams?.whereParams, { jurisdictionId }) as WhereOptions,
         }) as DepartmentInstance[];
         return [records, records.length];
     }

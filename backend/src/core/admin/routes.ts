@@ -68,7 +68,7 @@ async function resolveTargetScope(
 async function loadManageable(req: Request): Promise<StaffUserAttributes> {
   const { staffUserRepository } = req.app.repositories;
   const auth = staffAuth(req);
-  const staff = await staffUserRepository.findById(req.params.id);
+  const staff = await staffUserRepository.findById(String(req.params.id));
   if (!staff || staff.id === auth.id) { throw new HttpError(404, 'Officer not found.'); }
   const role = (staff.role || 'palika_officer') as StaffRole;
   if (!canManage(auth, role, scopeForStaff(staff))) { throw new HttpError(404, 'Officer not found.'); }

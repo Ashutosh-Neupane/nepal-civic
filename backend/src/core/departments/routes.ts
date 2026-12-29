@@ -15,7 +15,7 @@ departmentRouter.get('/', wrapHandler(async (req: Request, res: Response) => {
 
 departmentRouter.get('/:id', wrapHandler(async (req: Request, res: Response) => {
     const { departmentRepository } = res.app.repositories;
-    const record = await departmentRepository.findOne(req.jurisdiction.id, req.params.id);
+    const record = await departmentRepository.findOne(req.jurisdiction.id, String(req.params.id));
     res.status(200).send({ data: record });
 }))
 
@@ -27,7 +27,7 @@ departmentRouter.post('/', wrapHandler(async (req: Request, res: Response) => {
 
 departmentRouter.put('/:id', wrapHandler(async (req: Request, res: Response) => {
     const { departmentRepository } = res.app.repositories;
-    const { id } = req.params;
+    const { id } = req.params as Record<string, string>;
     const record = await departmentRepository.update(req.jurisdiction.id, id, req.body);
     res.status(200).send({ data: record });
 }))

@@ -17,14 +17,14 @@ serviceRouter.get('/', wrapHandler(async (req: Request, res: Response) => {
 
 serviceRouter.get('/:id', wrapHandler(async (req: Request, res: Response) => {
     const { serviceRepository } = res.app.repositories;
-    const { id } = req.params;
+    const { id } = req.params as Record<string, string>;
     const data = await serviceRepository.findOne(req.jurisdiction.id, id);
     res.status(200).send({ data: data });
 }))
 
 serviceRouter.put('/:id', wrapHandler(async (req: Request, res: Response) => {
     const { serviceRepository } = res.app.repositories;
-    const { id } = req.params;
+    const { id } = req.params as Record<string, string>;
     const record = await serviceRepository.update(req.jurisdiction.id, id, req.body);
     res.status(200).send({ data: record });
 }))
