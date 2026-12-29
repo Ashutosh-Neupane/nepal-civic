@@ -120,7 +120,7 @@ storageRouter.put(
     /^\/local\/(.+)$/,
     express.raw({ type: () => true, limit: MAX_UPLOAD_BYTES }),
     wrapHandler(async (req: Request, res: Response) => {
-        const key = req.params[0];
+        const key = String(req.params[0]);
         const config = req.app.config;
         if (config.storageDriver !== 'local') { throw new HttpError(404, 'Not found.'); }
         if (!isValidStorageKey(key) || !verifyLocalSignature(config, 'PUT', key, req.query.expires, req.query.signature)) {
@@ -138,7 +138,7 @@ storageRouter.put(
 );
 
 storageRouter.get(/^\/local\/(.+)$/, wrapHandler(async (req: Request, res: Response) => {
-    const key = req.params[0];
+    const key = String(req.params[0]);
     const config = req.app.config;
     if (config.storageDriver !== 'local') { throw new HttpError(404, 'Not found.'); }
     if (!isValidStorageKey(key) || !verifyLocalSignature(config, 'GET', key, req.query.expires, req.query.signature)) {

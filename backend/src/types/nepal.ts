@@ -1,4 +1,4 @@
-import type { Model, ModelCtor } from 'sequelize/types';
+import type { Model, ModelCtor } from 'sequelize';
 import type {
   AppConfig,
   GovernmentLevel,

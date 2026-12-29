@@ -71,6 +71,8 @@ const coreMiddlewares: RequestHandler[] = [
   cors({ origin: process.env.CORS_ORIGINS ? process.env.CORS_ORIGINS.split(',').map((o) => o.trim()) : true }),
   json({ limit: '1mb' }),
   urlencoded({ extended: true }),
+  // Express 5 leaves req.body undefined when a request has no body.
+  (req, _res, next) => { req.body ??= {}; next(); },
   wrapHandler(authenticate),
 ]
 

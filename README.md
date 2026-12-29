@@ -44,7 +44,7 @@ A grievance (गुनासो) platform built around Nepal's federal structure
 ## Architecture
 
 ```
-frontend/  React 18 · TypeScript · Vite · Tailwind · Leaflet · Recharts
+frontend/  React 19 · TypeScript · Vite · Tailwind · Leaflet · Recharts
    │  REST + JWT
 backend/   Node.js · Express · TypeScript · Sequelize · PostgreSQL · inversify
    ├─ auth         phone OTP for citizens, email + password for officers, JWT, area scope
@@ -57,7 +57,7 @@ backend/   Node.js · Express · TypeScript · Sequelize · PostgreSQL · invers
 
 ## Running locally
 
-Requirements: Node.js 20 and PostgreSQL 13 or newer.
+Requirements: Node.js 24 and PostgreSQL 13 or newer.
 
 ```bash
 # 1. Backend
@@ -104,6 +104,8 @@ npm test        # 238 passing — auth, area scoping, escalation, SLA, admin rul
 cd ../frontend
 npm run build   # type-check and production build
 ```
+
+The backend tests need `DATABASE_URL` to point to a separate, empty database: they create and drop tables.
 
 ## Configuration
 

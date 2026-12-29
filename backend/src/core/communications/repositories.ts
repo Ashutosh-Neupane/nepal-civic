@@ -1,6 +1,6 @@
 import { inject, injectable } from 'inversify';
 import { merge } from 'lodash';
-import { FindOptions } from 'sequelize/types';
+import { FindOptions } from 'sequelize';
 import { queryParamsToSequelize } from '../../helpers';
 import { appIds } from '../../registry/service-identifiers';
 import type {

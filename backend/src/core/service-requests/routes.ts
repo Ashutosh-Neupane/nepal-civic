@@ -82,7 +82,7 @@ serviceRequestRouter.post('/service', wrapHandler(async (req: Request, res: Resp
 
 serviceRequestRouter.post('/comments/:serviceRequestId', wrapHandler(async (req: Request, res: Response) => {
     const { serviceRequestService } = res.app.services;
-    const { serviceRequestId } = req.params;
+    const { serviceRequestId } = req.params as Record<string, string>;
     const data = Object.assign({}, req.body, { addedBy: req.user?.id });
     const [_record, comment] = await serviceRequestService.createComment(req.jurisdiction.id, serviceRequestId, data);
     res.status(200).send({ data: comment });
@@ -90,7 +90,7 @@ serviceRequestRouter.post('/comments/:serviceRequestId', wrapHandler(async (req:
 
 serviceRequestRouter.post('/comments/:serviceRequestId/:id', wrapHandler(async (req: Request, res: Response) => {
     const { serviceRequestRepository } = res.app.repositories;
-    const { serviceRequestId, id } = req.params;
+    const { serviceRequestId, id } = req.params as Record<string, string>;
     const record = await serviceRequestRepository.updateComment(req.jurisdiction.id, serviceRequestId, id, req.body);
     res.status(200).send({ data: record });
 }))
@@ -108,14 +108,14 @@ serviceRequestRouter.get('/', wrapHandler(async (req: Request, res: Response) =>
 
 serviceRequestRouter.get('/:id', wrapHandler(async (req: Request, res: Response) => {
     const { serviceRequestRepository } = res.app.repositories;
-    const { id } = req.params;
+    const { id } = req.params as Record<string, string>;
     const record = await serviceRequestRepository.findOne(req.jurisdiction.id, id);
     res.status(200).send({ data: record });
 }))
 
 serviceRequestRouter.get('/anon-data/:id', wrapHandler(async (req: Request, res: Response) => {
     const { serviceRequestRepository } = res.app.repositories;
-    const { id } = req.params;
+    const { id } = req.params as Record<string, string>;
     const record = await serviceRequestRepository.getAnonData(req.jurisdiction.id, id);
     res.status(200).send({ data: record });
 }))

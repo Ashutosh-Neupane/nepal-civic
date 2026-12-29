@@ -26,7 +26,7 @@ notificationRouter.post('/read-all', wrapHandler(async (req: Request, res: Respo
 notificationRouter.post('/:id/read', wrapHandler(async (req: Request, res: Response) => {
     const { notificationRepository } = res.app.repositories;
     const auth = req.auth as AuthContext;
-    const updated = await notificationRepository.markRead(auth.kind, auth.id, req.params.id);
+    const updated = await notificationRepository.markRead(auth.kind, auth.id, String(req.params.id));
     if (!updated) { throw new HttpError(404, 'Notification not found.'); }
     res.status(200).send({ data: { updated: true } });
 }))

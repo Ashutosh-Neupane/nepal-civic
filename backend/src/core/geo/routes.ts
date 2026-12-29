@@ -26,7 +26,7 @@ geoRouter.get('/districts/:id/local-levels', wrapHandler(async (req: Request, re
 
 geoRouter.get('/local-levels/:id', wrapHandler(async (req: Request, res: Response) => {
     const { geoRepository } = res.app.repositories;
-    const record = await geoRepository.findLocalLevel(req.params.id);
+    const record = await geoRepository.findLocalLevel(String(req.params.id));
     if (!record) {
         res.status(404).send({ data: { message: 'Local level not found.' } });
         return;
